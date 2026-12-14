@@ -39,6 +39,14 @@ jobs:
             echo "bad fixture unexpectedly passed" >&2
             exit 1
           fi
+      - name: "Python fixture: checks are not vacuous without meson.build"
+        run: |
+          if bash scripts/lint-app.sh scripts/fixtures/bad-py-app; then
+            echo "bad Python fixture unexpectedly passed" >&2
+            exit 1
+          fi
+      - name: "Python fixture with documented exceptions and lint-ignore passes"
+        run: bash scripts/lint-app.sh scripts/fixtures/good-py-app
       - name: Lint rules fire on the bad fixture and stay quiet on the template
         run: bash scripts/test-lint.sh
       - name: Scaffold script produces a project without template ids

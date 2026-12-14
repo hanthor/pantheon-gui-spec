@@ -1,0 +1,12 @@
+# Documented exceptions: the reason is mandatory and is printed by the linter.
+[[exception]]
+rule = "no-meson"
+reason = "installer is a Python package built by pip/flatpak-builder, not Meson"
+
+[[exception]]
+rule = "runtime-platform"
+reason = "not an AppCenter app: ships on org.gnome.Platform//51 with Granite built from source"
+
+[[exception]]
+rule = "runtime-version"
+reason = "GNOME 51 runtime instead of io.elementary.Platform//9.1, see runtime-platform"

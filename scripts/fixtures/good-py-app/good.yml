@@ -1,0 +1,4 @@
+app-id: com.example.good
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
