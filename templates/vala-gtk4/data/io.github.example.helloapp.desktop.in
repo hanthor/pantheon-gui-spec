@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Hello App
+GenericName=Greeter
+Comment=Say hello and undo it
+Categories=Utility;
+Keywords=Hello;Greeting;
+Icon=io.github.example.helloapp
+Exec=io.github.example.helloapp
+Terminal=false
+StartupNotify=true

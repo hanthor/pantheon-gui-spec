@@ -1,0 +1,19 @@
+app-id: io.github.example.helloapp
+runtime: io.elementary.Platform
+runtime-version: '9.1'
+sdk: io.elementary.Sdk
+command: io.github.example.helloapp
+
+finish-args:
+  - '--share=ipc'
+  - '--socket=wayland'
+  - '--socket=fallback-x11'
+  # Needed by Granite.Settings only when the XDG settings portal is unavailable (see skills/dark-style-accent):
+  # - '--system-talk-name=org.freedesktop.Accounts'
+
+modules:
+  - name: helloapp
+    buildsystem: meson
+    sources:
+      - type: dir
+        path: .

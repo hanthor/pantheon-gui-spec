@@ -1,0 +1,4 @@
+src/Application.vala
+src/MainWindow.vala
+data/io.github.example.helloapp.desktop.in
+data/io.github.example.helloapp.metainfo.xml.in
