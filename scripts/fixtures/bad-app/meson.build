@@ -1,0 +1,5 @@
+project('com.example.bad', 'vala', 'c', version: '0.1.0')
+gtk_dep = dependency('gtk4')
+granite_dep = dependency('granite-7')
+handy_dep = dependency('libhandy-1')
+executable('bad', 'src/Main.vala', dependencies: [gtk_dep, granite_dep, handy_dep])
