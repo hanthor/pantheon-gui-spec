@@ -40,7 +40,7 @@ Evidence and line cites: `skills/toolkit-targeting/SKILL.md` and `audits/`. Prob
 | Token pages (`tokens/*.md`) | 6 |
 | Reference files (`reference/*`) | 5 |
 | Core-app notes (`reference/core-apps/*.md`) | 13 |
-| Scripts (`scripts/*.sh`) | 11 |
+| Scripts (`scripts/*.sh`) | 12 |
 | Cataloged icon names (`reference/icon-names.txt`) | 1118 |
 <!-- counts:end -->
 
