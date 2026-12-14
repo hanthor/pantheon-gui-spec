@@ -1,0 +1,1 @@
+# Deliberately has no POTFILES and no .pot template: test-lint.sh expects po-no-template for this directory.
