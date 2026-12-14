@@ -103,5 +103,6 @@
 - [scripts/new-app.sh](scripts/new-app.sh)
 - [scripts/probe-toolkit.sh](scripts/probe-toolkit.sh)
 - [scripts/test-lint.sh](scripts/test-lint.sh)
+- [scripts/test-scaffold.sh](scripts/test-scaffold.sh)
 - [scripts/validate-spec.sh](scripts/validate-spec.sh)
 - [templates/vala-gtk4/](templates/vala-gtk4/) - compilable GTK4 + Granite 7 scaffold
