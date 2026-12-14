@@ -16,6 +16,7 @@ expect "8/16/32 literal spacing" "literal margin/spacing 8, 16 or 32"
 expect "px font-size in CSS" "font-size in px/pt in app CSS"
 expect "hex colour in CSS" "hard-coded hex color in app CSS"
 expect "dialog.run in GTK4" "dialog.run () does not exist in GTK4"
+expect "po/ with neither POTFILES nor .pot is still flagged" "po/ without POTFILES or a .pot template"
 expect "AI policy line is the exact wording" "must not include AI generated content, including, but not limited to, code, packaging, documentation, and artworks"
 refute "application-menu-symbolic is an alias of the gear, not a hamburger" "application-menu"
 # ---- Python (no meson.build): the checks must not be vacuous ----------------

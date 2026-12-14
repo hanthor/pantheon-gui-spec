@@ -209,7 +209,7 @@ if [ "$gtk" = 4 ]; then
     'Gtk\.STYLE_CLASS_|\.show_all *\(|get_style_context *\(\)'
   check fail dialog-run "dialog.run () does not exist in GTK4 (use present () + response)" $ALLSRC '(dialog|dlg|chooser|Dialog)[A-Za-z_]*\.run *\(\)'
   check warn gtk-message-dialog "Gtk.MessageDialog is deprecated since GTK 4.10 (use Granite.MessageDialog, skills/dialogs-feedback)" $ALLSRC 'Gtk\.MessageDialog\b'
-  check warn gtk3-pack "GTK3 container API in GTK4 project: Box.pack_start / pack_end" $ALLSRC '\.pack_(start|end) *\('
+  check warn gtk3-pack "GTK3 container API in GTK4 project: Box.pack_start / pack_end (HeaderBar.pack_start is fine)" $ALLSRC 'Box[^;]*\.pack_(start|end) *\(|[a-z_]*box[a-z_]*\.pack_(start|end) *\('
   check warn gtk3-add "GTK3 container API in GTK4 project: .add (child) on a container" vala '\.add *\((new |[a-z_]+\))'
   check warn granite-widgets "Granite.Widgets.* does not exist in Granite 7+" $ALLSRC 'Granite\.Widgets\.'
   check warn granite-legacy "removed/legacy: Granite.ModeButton, SettingsSidebar, SimpleSettingsPage" $ALLSRC 'Granite\.(ModeButton|SettingsSidebar|SimpleSettingsPage|SettingsPage)'
