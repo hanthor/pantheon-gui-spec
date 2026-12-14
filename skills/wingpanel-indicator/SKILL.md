@@ -6,7 +6,7 @@ description: Author a Wingpanel (top panel) indicator in Vala - wingpanel-9 meso
 # Wingpanel indicator
 
 Source: host `elementary/wingpanel` @ `f3db703` (cited `wingpanel:`), `audits/wingpanel-indicator-power.md`, `audits/wingpanel-indicator-sound.md`.
-No developer guide exists in the docs mirrors; the sample is `wingpanel:sample/SampleIndicator.vala` (`-Dexample=true`). **Not publishable on AppCenter** (plugins unsupported).
+Measured popover, slot and icon metrics of the host and the two indicators: `reference/core-apps/wingpanel.md`. No developer guide exists in the docs mirrors; the sample is `wingpanel:sample/SampleIndicator.vala` (`-Dexample=true`). **Not publishable on AppCenter** (plugins unsupported).
 
 ## Toolchain (note the `-9` suffix)
 

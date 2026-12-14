@@ -39,6 +39,8 @@ Tool buttons are icon-only with a tooltip (sentence case, **no** terminal period
 
 *Name is a(n) GenericName that helps you Comment.* `Name` is a bare brand ("Dexter", not "Dexter Address Book").
 
-## Header sizes
+## Header sizes and type classes
 
 `Granite.HeaderLabel` with `size = H1..H4` (CSS `title-1..4`; see `tokens/style-classes.md`). Default `H4`.
+Measured sizes (Granite 7.9 `_label.scss`, `Header.scss`): `title-1` 24pt/700, `title-2` 18pt/300 (as a `HeaderLabel` heading 600), `title-3` 11pt, `title-4` bold; `dim-label` opacity 0.75; `small-label` 0.85rem; dialog primary text 1.22em/500. Table with cites: `tokens/theme-metrics.md`.
+Core apps never set a px/pt `font-size` in CSS (two `em` exceptions in 18 repos): reach for these classes instead (`reference/core-app-conventions.md` section 4). In practice menu and button casing is not consistent across first-party apps (Mail "Mark As Unread" next to "Mark as Read"); follow the HIG table above.

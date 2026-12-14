@@ -14,6 +14,7 @@ components="$(n components '*.md')"
 audits="$(find audits -maxdepth 1 -name '*.md' ! -name TEMPLATE.md | wc -l | tr -d ' ')"
 tokens="$(n tokens '*.md')"
 refs="$(n reference '*' )"
+coreapps="$(find reference/core-apps -maxdepth 1 -name '*.md' 2>/dev/null | wc -l | tr -d ' ')"
 scripts_n="$(find scripts -maxdepth 1 -name '*.sh' | wc -l | tr -d ' ')"
 icons="$(grep -vc '^#' reference/icon-names.txt || true)"
 
@@ -25,6 +26,7 @@ block() {
   echo "| App audits (\`audits/*.md\`, excl. template) | $audits |"
   echo "| Token pages (\`tokens/*.md\`) | $tokens |"
   echo "| Reference files (\`reference/*\`) | $refs |"
+  echo "| Core-app notes (\`reference/core-apps/*.md\`) | $coreapps |"
   echo "| Scripts (\`scripts/*.sh\`) | $scripts_n |"
   echo "| Cataloged icon names (\`reference/icon-names.txt\`) | $icons |"
 }

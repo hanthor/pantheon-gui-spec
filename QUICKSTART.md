@@ -36,4 +36,4 @@ then fill the placeholders in `data/*.metainfo.xml.in` (developer, screenshots, 
 
 ## 5. Publish
 
-Submission is a pull request to `elementary/appcenter-reviews`; plugins and extensions are not accepted; **generative-AI-authored code, art, docs or packaging is forbidden** (`skills/appcenter-metainfo/SKILL.md`).
+Submission is a pull request to `elementary/appcenter-reviews`; plugins and extensions are not accepted; **AppCenter's hard requirement: "Your app must not include AI generated content, including, but not limited to, code, packaging, documentation, and artworks."** The submission PR checklist makes you attest it (`skills/appcenter-metainfo/SKILL.md`: exact wording, scope, what is still allowed).

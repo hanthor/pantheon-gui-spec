@@ -86,7 +86,7 @@ Metainfo is `type="addon"` with `<extends>io.elementary.settings</extends>`, `<t
 
 ## 6. Test loop
 
-Install to `/usr/lib/<multiarch>/switchboard-3/<category>/` (or `/usr/local`), then `io.elementary.settings` (restart it; plugs load at start). `code_name` is also what an "open-plug" command uses to recognise a plug (doc comment, `switchboard:lib/Plug.vala:44`); that command is not present in the audited `src/`, so do not rely on it. Deep links use the `settings://` scheme via `supported_settings` (`Granite.SettingsUri`, `tokens/style-classes.md`).
+Install to `/usr/lib/<multiarch>/switchboard-3/<category>/` (or `/usr/local`), then `io.elementary.settings` (restart it; plugs load at start). `code_name` is also what an "open-plug" command uses to recognise a plug (doc comment, `switchboard:lib/Plug.vala:44`); that command does not exist: `plug_to_open` is read but never assigned (`switchboard:src/Application.vala:106-117`), there is no `OptionEntry`, and a non-`settings://` URI logs "Calling Switchboard directly is unsupported" (`:60-66`; `reference/open-questions.md` row 4). Measured page, header and sidebar layout of the host and three plugs: `reference/core-apps/switchboard.md`. Deep links use the `settings://` scheme via `supported_settings` (`Granite.SettingsUri`, `tokens/style-classes.md`).
 
 ## Pitfalls seen in the wild
 

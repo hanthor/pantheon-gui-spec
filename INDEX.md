@@ -21,6 +21,7 @@
 | [native-ness](skills/native-ness/SKILL.md) | What makes an app feel native on elementary OS versus a GNOME/KDE/Electron port - HIG philosophy (one thing well, concision, out-of-box defaults, always saved, undo over warnings), no minimize/legacy behaviors, header bar and menu conventions, stylesheet/icons/portals, config storage, AppCenter-first distribution, i18n. Use when reviewing whether an app belongs on Pantheon or deciding how a feature should behave. |
 | [notifications-portals](skills/notifications-portals/SKILL.md) | Notifications, dock badge/progress, launcher actions, background running, settings deep links and portals (file chooser, screenshot, background, location) for Pantheon apps and their Flatpak permissions. Use when sending notifications, running in background, opening files/screenshots, or minimizing sandbox permissions. |
 | [pantheon-audit](skills/pantheon-audit/SKILL.md) | Audit an elementary OS app against this spec and write an audit report - toolkit probe, lint-app.sh, pattern harvest, verdict per area, using audits/TEMPLATE.md. Use when asked to review, grade or document a Pantheon app or to add a new audits/*.md entry. |
+| [pantheon-look-and-feel](skills/pantheon-look-and-feel/SKILL.md) | Make a new Pantheon app indistinguishable in style from the first-party core apps (Files, Code, Terminal, Mail, Calendar, Tasks, Music, Videos, Photos, Screenshot, Settings, Wingpanel, Dock) - measured spacing, window, header bar, sidebar, dialog, empty-state and shortcut conventions, with a review checklist. Use after the app builds and before calling a UI done, or when reviewing a UI for "does not look like elementary". |
 | [quick-start](skills/quick-start/SKILL.md) | Scaffold a new Pantheon (elementary OS) GUI app in Vala + Meson + GTK4 + Granite 7 that builds, installs, passes appstream/desktop validation and has welcome state, header bar, toast-undo, saved window state, i18n and a Flatpak manifest. Use when asked to create, bootstrap or start a new elementary OS app. |
 | [search-find](skills/search-find/SKILL.md) | Implement search and find on Pantheon per the HIG - Search filters a library as you type with a Gtk.SearchEntry at the right of the toolbar; Find (Ctrl+F) highlights matches in a revealer below the header bar. Use when adding search, filter or in-document find. |
 | [switchboard-plug](skills/switchboard-plug/SKILL.md) | Author a Switchboard (System Settings, io.elementary.settings) plug in Vala - meson shared_module install path, get_plug entry point, Switchboard.Plug abstract members, own header bar, settings pages, search/deep-link support, i18n and metainfo addon. Use when adding a settings pane to elementary OS Settings or reviewing a settings-* repo. |
@@ -60,6 +61,7 @@
 - [pantheon-palette](tokens/palette.md) - Look up the elementary/Granite color palette (9 shades x 13 hues), the accent color mechanism, and semantic colors. Use when choosing a color for an icon, branding color in metainfo, CSS, or when asked what colors Pantheon uses.
 - [pantheon-spacing](tokens/spacing.md) - Spacing, margin, radius and sizing values for Pantheon apps (HIG minimums, Granite.Box.Spacing, Granite's 2px grid, window radius). Use when laying out widgets, choosing margins/padding, or reviewing "off-grid" values in Vala/CSS.
 - [pantheon-style-classes](tokens/style-classes.md) - CSS style classes available to Pantheon apps - Granite.CssClass.* constants, deprecated Granite.STYLE_CLASS_* names, and which GTK/stylesheet classes (suggested-action, destructive-action, title-1..4) to use. Use when adding add_css_class(), styling buttons, or replacing deprecated constants.
+- [pantheon-theme-metrics](tokens/theme-metrics.md) - Measured numbers of the elementary GTK theme (button/entry/headerbar/popover/menu/list/switch/scale/tooltip paddings, radii, min sizes, window and dialog metrics, default font and rem rule), read from the stylesheet 8.2.2 and Granite 7.9 SCSS shipped in runtime 9.1, plus how Granite main differs. Use when you must match the platform's real sizes, reason about heights, or review CSS overrides.
 - [pantheon-typography](tokens/typography.md) - Text rules for Pantheon UI strings - Title Case vs sentence case per widget, punctuation, ellipsis, quotes, .desktop Name/GenericName/Comment formula, header label sizes. Use when writing or reviewing any user-visible string, tooltip, button label, menu item, dialog text or .desktop field.
 
 ## Audits (pinned commits)
@@ -86,7 +88,10 @@
 ## Reference and scripts
 
 - [anti-patterns.md](reference/anti-patterns.md)
+- [core-app-conventions.md](reference/core-app-conventions.md)
+- [core-apps](reference/core-apps)
 - [icon-names.txt](reference/icon-names.txt)
+- [open-questions.md](reference/open-questions.md)
 - [sources.md](reference/sources.md)
 - [scripts/build-icon-catalog.sh](scripts/build-icon-catalog.sh)
 - [scripts/check-icons.sh](scripts/check-icons.sh)
@@ -97,5 +102,6 @@
 - [scripts/lint-app.sh](scripts/lint-app.sh)
 - [scripts/new-app.sh](scripts/new-app.sh)
 - [scripts/probe-toolkit.sh](scripts/probe-toolkit.sh)
+- [scripts/test-lint.sh](scripts/test-lint.sh)
 - [scripts/validate-spec.sh](scripts/validate-spec.sh)
 - [templates/vala-gtk4/](templates/vala-gtk4/) - compilable GTK4 + Granite 7 scaffold

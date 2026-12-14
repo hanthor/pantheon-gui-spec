@@ -10,6 +10,9 @@ public class Bad : Gtk.Application {
         var welcome = new Granite.Widgets.Welcome ("x", "y");
         var color = "#3689e6";
         var item = new Gtk.Button.with_label (_("Loading..."));
+        var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 8);
+        label.margin_top = 16;
+        var menu_icon = "application-menu-symbolic";
         window.show_all ();
     }
 }

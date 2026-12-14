@@ -71,7 +71,28 @@ if [ "$gtk" = 4 ]; then
 fi
 report_hits warn "hard-coded hex color in source (use palette via CSS named colors, tokens/palette.md)" '#[0-9a-fA-F]{6}\b'
 report_hits warn "three ASCII dots in a _() string (HIG uses the single character ellipsis)" '_\("[^"]*\.\.\."'
-report_hits warn "hamburger-style menu icon names (heuristic; the elementary convention is open-menu-symbolic, skills/header-bar-menus)" '"(open-menu-hamburger|application-menu|view-list-bullet)[a-z-]*"'
+report_hits warn "hamburger-style menu icon names (heuristic; elementary icons 9.0.0 have no hamburger: open-menu-symbolic is a gear and application-menu-symbolic is an alias of it, skills/header-bar-menus)" '"(open-menu-hamburger|view-list-bullet)[a-z-]*"'
+
+# Core-app house style (reference/core-app-conventions.md): 18 first-party repos use 12/6/3 (24/18/9 rarely) and never 8 or 16
+# (one 32) as literal margin or box spacing; they use theme classes instead of CSS font sizes and no hex colours in app CSS.
+report_hits warn "literal margin/spacing 8, 16 or 32 (8px-grid smell; first-party apps use 12/6/3/24, tokens/spacing.md)" \
+  '(margin_(top|bottom|start|end)|[a-z_]*spacing|border_width) *[:=] *(8|16|32)\b|Gtk\.Box *\([A-Za-z_.]+, *(8|16|32)\)'
+css_grep() { # pattern, max hits
+  grep -rnE "$1" "$dir" --include='*.css' --include='*.scss' \
+    --exclude-dir=build --exclude-dir=.git --exclude-dir=subprojects 2>/dev/null | head -"${2:-3}"
+}
+css_report() { # level, message, pattern
+  local hits
+  hits="$(css_grep "$3" 3)"
+  if [ -n "$hits" ]; then
+    "$1" "$2"
+    echo "$hits" | sed -e "s#^$dir/##" -e 's/^/        /' | cut -c1-170
+  else
+    ok "$2 (none)"
+  fi
+}
+css_report warn "font-size in px/pt in app CSS (use title-N / Granite.CssClass.SMALL / dim-label; core apps use no px/pt sizes, tokens/typography.md)" 'font-size *: *[0-9.]+(px|pt)'
+css_report warn "hard-coded hex color in app CSS (use @accent_color, @fg_color, palette @define-colors, tokens/palette.md)" '#[0-9a-fA-F]{6}\b'
 
 # Granite.init order
 if grep -rqE "Granite\.init *\(" "$dir" --include='*.vala' --exclude-dir=build 2>/dev/null; then
@@ -136,7 +157,7 @@ if [ -f "$here/../reference/icon-names.txt" ]; then
 fi
 
 # ---- generated-AI policy reminder -------------------------------------
-echo "info  AppCenter forbids generative-AI-authored code, packaging, docs or art in submitted apps (docs.elementary.io/develop/appcenter/publishing-requirements)"
+echo "info  AppCenter hard requirement: \"Your app must not include AI generated content, including, but not limited to, code, packaging, documentation, and artworks.\" (docs.elementary.io/develop/appcenter/publishing-requirements; exact scope in skills/appcenter-metainfo)"
 
 echo "---"
 echo "summary: $fails FAIL, $warns WARN"

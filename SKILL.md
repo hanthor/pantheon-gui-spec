@@ -7,7 +7,7 @@ description: Router for building, auditing and packaging elementary OS Pantheon 
 
 Read only the one or two files your task needs. Do not read INDEX.md unless routing fails.
 **First, for any task: `skills/toolkit-targeting/SKILL.md`** (GTK3 vs GTK4 differs per app; verify with `scripts/probe-toolkit.sh <dir>`).
-**Policy: AppCenter forbids generative-AI-authored code, art, docs or packaging in submitted apps.** Say so before helping publish.
+**Policy: AppCenter forbids generative-AI-authored content in submitted apps: "must not include AI generated content, including, but not limited to, code, packaging, documentation, and artworks"** (exact wording and scope: `skills/appcenter-metainfo/SKILL.md`). Say so before helping publish.
 
 ## Route by task
 
@@ -16,6 +16,7 @@ Read only the one or two files your task needs. Do not read INDEX.md unless rout
 | New app, end to end | `QUICKSTART.md`, then `skills/quick-start/SKILL.md` |
 | Which toolkit / Granite version / runtime | `skills/toolkit-targeting/SKILL.md` |
 | Make it feel native, review for "port smells" | `skills/native-ness/SKILL.md` |
+| Match the core apps' measured house style (spacing, windows, dialogs) | `skills/pantheon-look-and-feel/SKILL.md` |
 | Audit or review an app | `skills/pantheon-audit/SKILL.md` (then `scripts/lint-app.sh <dir>`) |
 | Dark style, accent, app CSS | `skills/dark-style-accent/SKILL.md` |
 | Header bar, menus, popovers | `skills/header-bar-menus/SKILL.md` |
@@ -41,6 +42,8 @@ Read only the one or two files your task needs. Do not read INDEX.md unless rout
 | A Granite widget (API, since-version, example) | `components/<name>.md` (list in INDEX.md) |
 | Colors, spacing, type, style classes, icons | `tokens/palette.md`, `spacing.md`, `typography.md`, `style-classes.md`, `icons.md` |
 | How a real app does X | `audits/<app>.md` |
+| Measured style facts of a core app, cross-app numbers | `reference/core-apps/<app>.md`, `reference/core-app-conventions.md`, `tokens/theme-metrics.md` |
+| Open questions, resolved and unknown | `reference/open-questions.md` |
 | Does this icon exist | `scripts/check-icons.sh <dir>` or `reference/icon-names.txt` |
 | Doc sources, known upstream gaps | `reference/sources.md` |
 | Common mistakes | `reference/anti-patterns.md` |

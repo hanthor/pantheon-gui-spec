@@ -18,5 +18,5 @@ Detectable ones are flagged by `scripts/lint-app.sh`. "Seen" means present in an
 | Global in-app notification toggle | HIG | link to Settings | `skills/notifications-portals` |
 | Minimize on close, quit that loses state | HIG | hide + restore | `skills/always-saved` |
 | Broad Flatpak permissions without a portal gap | reviewers and users | portals | `skills/flatpak-packaging` |
-| Generative-AI authored code, art, docs or packaging submitted to AppCenter | forbidden by AppCenter publishing requirements | write it by hand | develop `appcenter/publishing-requirements` |
+| Any AI generated content ("code, packaging, documentation, and artworks", not limited to these) in an app submitted to AppCenter | hard requirement; reviewers may reject "at their discretion, without further review" | write it by hand; AI only for research, discussion or debugging with nothing generated landing in the app | develop `appcenter/publishing-requirements`; `skills/appcenter-metainfo` |
 | Splitting `granite` and `granite-7` deps in one binary | mixed GTK3/GTK4 | one generation per app | `skills/toolkit-targeting` |

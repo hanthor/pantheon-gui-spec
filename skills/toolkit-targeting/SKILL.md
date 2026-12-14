@@ -26,6 +26,13 @@ So the runtime deliberately carries **both** generations. Granite `main` is `gra
 it deletes the deprecated `STYLE_CLASS_*`, `SettingsSidebar`, `SettingsPage`, `Granite.Settings.ColorScheme`
 (see `skills/dark-style-accent`, `audits/granite-demo.md`).
 
+### What else the runtime and the platform answer (verified 2026-12-14; `reference/open-questions.md`)
+
+- **GTK3 is in runtime 9.1**: it is inherited from `org.gnome.Platform` 51, whose platform stack lists `sdk/gtk+-3.bst` (GTK 3.24.52) beside GTK 4.24.2 and libadwaita (`gnome-build-meta` branch `gnome-51`, `elements/sdk-platform.bst:28-34`). **libhandy is not in the runtime**: Code, Mail and Photos build `libhandy-1.8.3` in their own manifests.
+- **Granite 9** (`main`, `9.0.0`) is used today by `elementary/onboarding`, `shortcut-overlay` and `feedback` only (`gh search code granite-9`); the OS-9 SDK seeds list `libgranite-9-dev`. Every audited app and host above is on `granite-7`. Write to 7.9.
+- **Wayland**: Secure Session (Wayland) was opt-in in OS 8.0 and the default in OS 8.1 (blog, 2025-12-22); Gala `main` README: "Support for X11 was dropped in OS9". Dock and Wingpanel are ordinary GTK4 windows promoted by the `io_elementary_pantheon_shell_v1` protocol (`reference/core-apps/dock.md`, `wingpanel.md`), so do not assume X11 features.
+- **Theme**: the runtime's widget theme is `stylesheet` 8.2.2, not Granite's own Gtk sheet (`tokens/theme-metrics.md`).
+
 ## Per-app status (from each repo's own meson.build, see `audits/<app>.md`)
 
 | Repo | Commit audited | Toolkit | Granite | Adw/Hdy | Manifest runtime |

@@ -6,6 +6,6 @@
 - Before finishing a change run: `scripts/validate-spec.sh`, `scripts/gen-index.sh`, `scripts/counts.sh --write`, `shellcheck scripts/*.sh`.
 - Do not hand-write counts anywhere; do not edit generated blocks (`INDEX.md`, the counts block in `README.md`, `tokens/palette.md` table, `reference/icon-names.txt`).
 - Do not mirror docs.elementary.io text beyond short quotes; license unknown.
-- Applications built with this spec: respect AppCenter's rule against generative-AI-authored code, art, docs and packaging (`reference/anti-patterns.md`).
+- Applications built with this spec: respect AppCenter's hard requirement "Your app must not include AI generated content, including, but not limited to, code, packaging, documentation, and artworks" (exact wording and scope: `skills/appcenter-metainfo/SKILL.md`; `reference/anti-patterns.md`). Do not file upstream issues or write upstream PR descriptions with an LLM either: the elementary contributor policy bans it (same page).
 - Commit style: one commit per layer when adding a big feature; trailers follow the invoking user's instructions.
 - Adding an audit: `skills/pantheon-audit/SKILL.md` and `audits/TEMPLATE.md`. Adding a skill: new `skills/<name>/SKILL.md` with `name` equal to the directory and a `description` that says when to use it.

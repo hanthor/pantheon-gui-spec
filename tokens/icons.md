@@ -24,6 +24,8 @@ and sizes 16/24/32/48 (+64/128 for most non-action contexts) plus `symbolic/`. I
 `reference/icon-names.txt` = union of both (1121 names; regenerate with `scripts/build-icon-catalog.sh`).
 Names absent from it may still resolve through Adwaita, so `scripts/check-icons.sh` reports them as "unverified", not wrong.
 
+`open-menu-symbolic` is a gear glyph; `application-menu-symbolic` is a symlink to it and no hamburger icon exists in `elementary/icons` 9.0.0 (`actions/symbolic/`). Header icon sizes in core apps: 16px symbolic by default, 24px with `.large-icons` inside a header bar or `LARGE_TOOLBAR` in GTK3 apps (`reference/core-app-conventions.md`).
+
 Common names verified present: `open-menu` (colored **gear**), `open-menu-symbolic`, `view-more-symbolic`, `edit-find-symbolic`,
 `list-add-symbolic`, `document-save-symbolic`, `go-previous-symbolic`, `pan-down-symbolic`, `preferences-system-symbolic`,
 `view-restore-symbolic`, `process-completed`, `dialog-warning`, `edit-delete`, `utilities-terminal`.

@@ -50,4 +50,4 @@ done < <(grep -rlI "helloapp" "$target" 2>/dev/null || true)
 
 echo "created $target (app id $id)"
 echo "next: cd $target && meson setup build --prefix=/usr && ninja -C build   (needs granite-7 >= 7.7.0, gtk4 >= 4.10, valac)"
-echo "note: replace OWNER in the URLs and edit the placeholder summary/description/screenshots/developer in data/*.metainfo.xml.in; AppCenter forbids generative-AI-authored apps"
+echo "note: replace OWNER in the URLs and edit the placeholder summary/description/screenshots/developer in data/*.metainfo.xml.in; AppCenter: your app must not include AI generated content (code, packaging, documentation, artworks); this scaffold is itself agent-authored, see skills/appcenter-metainfo"

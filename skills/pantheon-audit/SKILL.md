@@ -16,7 +16,7 @@ description: Audit an elementary OS app against this spec and write an audit rep
    - No deprecated `STYLE_CLASS_*`, no `dialog.run ()`, no hex colors outside `Application.css` palette use (`tokens/`).
    - i18n coverage (`skills/i18n-meson`), metainfo complete (`skills/appcenter-metainfo`), OARS, screenshot, `<developer>`.
    - Permissions minimal, portals used (`skills/notifications-portals`).
-   - AppCenter policy: no generative-AI code/art/docs; no plugins-as-apps.
+   - AppCenter policy: "must not include AI generated content, including, but not limited to, code, packaging, documentation, and artworks" (`skills/appcenter-metainfo`); no plugins-as-apps.
 5. **Report**: findings split into "verified (with cite)", "inferred", and "unverified". Never describe look-and-feel from code alone; run the app under the elementary theme if a claim depends on it.
 6. Add the new file under `audits/`, then `scripts/gen-index.sh` and `scripts/counts.sh --write`.
 Existing audits are pinned to commits (see each header); re-clone before relying on them for a newer revision.

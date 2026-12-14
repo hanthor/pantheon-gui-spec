@@ -1,0 +1,5 @@
+/* Deliberately wrong: fixture for scripts/lint-app.sh. */
+.title-label {
+    font-size: 14px;
+    color: #3689e6;
+}
