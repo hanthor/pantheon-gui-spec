@@ -1,0 +1,5 @@
+build/
+build-flatpak/
+.cache/
+.flatpak-builder/
+*.swp
