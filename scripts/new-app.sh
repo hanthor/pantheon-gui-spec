@@ -39,6 +39,15 @@ while IFS= read -r f; do
   sed -i -e "s#$path_old#$path_new#g" -e "s#$old_id#$id#g" -e "s#$old_name#$name#g" "$f"
 done < <(grep -rlI -e "$old_id" -e "$old_name" "$target" 2>/dev/null || true)
 
+# placeholders that are not the app id: the manifest module name, and example
+# repo URLs in the metainfo (point them at your own repository)
+short="${id##*.}"
+while IFS= read -r f; do
+  sed -i -e "s#github.com/example/helloapp#github.com/OWNER/$short#g" \
+         -e "s#/example/helloapp/#/OWNER/$short/#g" \
+         -e "s#helloapp#$short#g" "$f"
+done < <(grep -rlI "helloapp" "$target" 2>/dev/null || true)
+
 echo "created $target (app id $id)"
 echo "next: cd $target && meson setup build --prefix=/usr && ninja -C build   (needs granite-7 >= 7.7.0, gtk4 >= 4.10, valac)"
-echo "note: edit the placeholder summary/description/screenshots/developer in data/*.metainfo.xml.in; AppCenter forbids generative-AI-authored apps"
+echo "note: replace OWNER in the URLs and edit the placeholder summary/description/screenshots/developer in data/*.metainfo.xml.in; AppCenter forbids generative-AI-authored apps"
