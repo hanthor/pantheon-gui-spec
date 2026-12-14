@@ -7,6 +7,15 @@ description: Audit an elementary OS app against this spec and write an audit rep
 
 1. **Pin the source**: clone shallow, record commit and branch. State toolkit with `scripts/probe-toolkit.sh <checkout>` (never assume: `skills/toolkit-targeting`).
 2. **Mechanical pass**: `scripts/lint-app.sh <checkout>`; read each WARN against the real code, because the linter is heuristic (it greps; it cannot see intent).
+   - Read the language coverage: `ok` means the check scanned at least one file of its languages (Vala, `.ui`/`.blp`, Python, JS, Rust, CSS; `tests/` and `test/` are skipped); `n/a (no ... files)` means it looked at nothing and proves nothing. Every line carries a `[rule-id]` and a hit count. The first audit of a Python app (the TunaOS installer's Pantheon frontend) found the old linter printed `ok` for everything because it only read Vala/ui files.
+   - A GTK4 app without `meson.build` is detected from `gi.require_version ("Gtk", "4.0")` / `gi://Gtk?version=4.0` / `gtk4` in `Cargo.toml`.
+   - Suppress one false positive with a comment `lint-ignore: <rule-id>[, <rule-id>] -- reason` on the same or previous line (`#`, `//`, `/* */`, `<!-- -->`). Record a repo-wide, intentional departure (a third-party app on `org.gnome.Platform`, a Python app with no Meson) with `--allow RULE=REASON` or a `.pantheon-lint.toml`:
+     ```toml
+     [[exception]]
+     rule = "runtime-platform"
+     reason = "not an AppCenter app: ships on org.gnome.Platform//51"
+     ```
+     The reason is mandatory and is printed as `exc` lines (an exception without one is a FAIL and is not applied). Do not use it for an AppCenter submission.
 3. **Pattern harvest**: fill `audits/TEMPLATE.md` - toolkit and dependencies, window architecture, key patterns (each with file:line and a "when to copy" note), vitals (app id, runtime, permissions, OARS, plugin points), deviations, integration checklist.
 4. **Rubric** (tick only with evidence):
    - Toolkit/runtime consistent (meson deps vs manifest runtime `io.elementary.Platform//9.1`).

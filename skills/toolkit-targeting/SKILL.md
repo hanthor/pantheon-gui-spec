@@ -33,6 +33,33 @@ it deletes the deprecated `STYLE_CLASS_*`, `SettingsSidebar`, `SettingsPage`, `G
 - **Wayland**: Secure Session (Wayland) was opt-in in OS 8.0 and the default in OS 8.1 (blog, 2025-12-22); Gala `main` README: "Support for X11 was dropped in OS9". Dock and Wingpanel are ordinary GTK4 windows promoted by the `io_elementary_pantheon_shell_v1` protocol (`reference/core-apps/dock.md`, `wingpanel.md`), so do not assume X11 features.
 - **Theme**: the runtime's widget theme is `stylesheet` 8.2.2, not Granite's own Gtk sheet (`tokens/theme-metrics.md`).
 
+## Which Granite APIs need 7.7+, and Granite from Python (checked against granite tags 7.4.0, 7.6.0, 7.7.0, 7.9.0, 2026-12-14)
+
+The runtime ships 7.9.0, the installer audit host's Ubuntu packages are 7.4, so a feature that exists only in 7.7+ works in the Flatpak and silently does not exist on a 7.4 build host.
+
+| API | First tag | Evidence |
+|-----|-----------|----------|
+| `Granite.CssClass.*` (`ACCENT`, `CARD`, `DESTRUCTIVE`, `SMALL`, `SUGGESTED` ...) | 7.7.0 | `lib/Constants.vala` has `namespace CssClass` at 7.7.0, not at 7.4.0, 7.5.0 or 7.6.0; the old `Granite.STYLE_CLASS_*` are `deprecated_since = "7.7.0"` there |
+| `Granite.Box` (`child_spacing`, `Spacing.HALF/SINGLE/DOUBLE/LINKED`) | 7.7.0 | `lib/Widgets/Box.vala` `[Version (since = "7.7.0")]`; file absent at 7.6.0 |
+| `Granite.HeaderLabel.size` / `HeaderLabel.Size` (`H1`..`H4`) | 7.7.0 | `[Version (since = "7.7.0")]`; 7.4.0 has no `size`. Default `H4` adds `title-4` to the widget itself, so adding your own `title-N` yields two title classes (found by the installer audit, M2) |
+| `HeaderLabel.ellipsize` | 7.8.0 | `[Version (since = "7.8.0")]` |
+| `Granite.init ()` | 7.2.0 | `lib/Init.vala`. From 7.7.0 it also calls `Gtk.init ()` itself |
+
+Also 7.7.0: `Granite.BackButton`, `Granite.ListItem`, `Granite.ToolBox` (listed in `lib/meson.build` at 7.7.0, absent at 7.6.0). Not verified: the exact name of `Granite.CssClass.*` constants as seen from introspection (Vala namespace constants should surface as `Granite.CSS_CLASS_*`; the audit host had no Granite typelib).
+
+**Granite from Python (GObject introspection).** Granite 7 installs `Granite-7.0.typelib`; the TunaOS installer's Pantheon frontend uses it:
+
+```python
+import gi
+gi.require_version("Gtk", "4.0")
+gi.require_version("Granite", "7.0")
+from gi.repository import Granite, Gtk
+# after the Gtk.Application exists (in do_startup):
+Granite.init()
+```
+
+`Granite.init ()` is a plain function (`lib/Init.vala`): it ensures the `Granite.Settings` type, registers the display with Granite's style manager (dark style, accent colour, `Granite.css`, the app's `Application.css` from the `resource_base_path`), adds the icon resource path and binds the gettext domain. Skipping it is expected to lose the Granite stylesheet and dark/accent handling (inferred from the source, not run), so the linter warns (`granite-init`). Source-read, not run: on 7.4.0 `register_display` dereferences `Application.get_default ().resource_base_path`, so create the application before calling `init ()`. Unverified: that PyGObject needs nothing else, and the exact behaviour without `init ()` (no Granite typelib on the audit host, so nothing here was run).
+
 ## Per-app status (from each repo's own meson.build, see `audits/<app>.md`)
 
 | Repo | Commit audited | Toolkit | Granite | Adw/Hdy | Manifest runtime |

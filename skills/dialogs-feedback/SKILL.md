@@ -24,6 +24,22 @@ HIG `widgets/providing-feedback`. Widgets: `components/message-dialog.md`, `comp
 - Errors: `show_error_details (e.message)`; icon `dialog-error`/`dialog-warning`; do not show raw GLib messages as the primary text.
 - GTK4: `dialog.present ()` + `response.connect`, `destroy ()` in the handler; set `transient_for` (and `modal`) unless the app has no window. No `run ()`.
 
+## Asking a synchronous question in GTK4 (no `Gtk.Dialog.run ()`)
+
+`run ()` is gone in GTK4, and a code path that must act on the answer in the same call (a close handler, a "really cancel?" guard) has two patterns. The TunaOS installer's Pantheon frontend uses the first: `frontends/pantheon/tuna_installer_pantheon/gates.py`, `run_dialog ()` (a nested `GLib.MainLoop`, quit from `response` and `close-request`, dialog destroyed by the caller), asked from `app.py` `_confirm_cancel` / `_on_delete` / `request_cancel`.
+
+| Pattern | Use when | Cost |
+|---------|----------|------|
+| **Async response**: `present ()`, `connect ("response", ...)`, act in the handler, `destroy ()` | Default. Nothing else in the call stack needs the answer | The caller returns at once: a close handler must return `true` (keep the window) and finish the close itself later |
+| **Nested main loop**: spin a `MainLoop` until `response`, return the id | A handler must return a value now (`close-request`) or code reads linearly | Everything else keeps running inside the nested loop: timers, IO watches, child-process watches, a second close request |
+
+The nested loop needs a **pending-question guard**, and the audit (finding M3) found two bugs in the app around it:
+
+1. **Reentrancy.** While "Cancel the installation?" was up, a second close request (Alt+F4, the window's close button) ran the handler again: a second nested loop and a second dialog. Keep one flag (`_asking`), refuse a second question while it is set, clear it in `finally`.
+2. **Stale state after the answer.** The loop was running while the install process exited, so answering "Cancel installation" then cancelled a finished install. Re-check the facts after the answer returns (is the operation still running, is the window still open and not closing) before acting on it.
+
+Also handle **window-close-during-dialog**: the parent can be destroyed while the nested loop runs; a programmatic `close ()` or a session end can do it even with a modal, `transient_for` dialog (not tested), so the dialog must answer "no" (`DELETE_EVENT` on `close-request`, as `run_dialog` does) and the caller must not touch widgets after the loop returns without checking they are alive. With the async pattern the same guard applies: a `_pending_question` flag, and the response handler re-checks state.
+
 ## Notifications
 
 Sentence-case title, no period (questions keep `?`); app icon is automatic, optional badge icon via `notification.set_icon (new ThemedIcon ("process-completed"))`; respect Do Not Disturb (the shell does); **no global in-app on/off toggle**: link to `settings://notifications` (`Granite.SettingsUri.NOTIFICATIONS`). Details: `skills/notifications-portals`.
