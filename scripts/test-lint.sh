@@ -54,7 +54,8 @@ if printf '%s\n' "$noreason" | grep -qF "[exception-no-reason]" && printf '%s\n'
 withflag="$(bash scripts/lint-app.sh --allow "runtime-platform=third-party app on org.gnome.Platform" scripts/fixtures/bad-app 2>&1 || true)"
 if printf '%s\n' "$withflag" | grep -qF "exception: third-party app on org.gnome.Platform" && ! printf '%s\n' "$withflag" | grep -qF "FAIL  [runtime-platform]"; then echo "ok    --allow RULE=REASON prints the reason and downgrades the rule"; else echo "ERROR --allow not applied"; errors=$((errors + 1)); fi
 if bash scripts/lint-app.sh templates/vala-gtk4 2>&1 | grep -qE '^(WARN|FAIL)'; then echo "ERROR template produces WARN/FAIL"; errors=$((errors + 1)); else echo "ok    template is clean"; fi
-# new-app.sh and check-icons.sh have no CI step of their own: run their tests here
+# new-app.sh, check-icons.sh, validate-spec.sh, counts.sh and gen-index.sh have no CI test step of their own: run their tests here
 if ! bash scripts/test-scaffold.sh; then errors=$((errors + 1)); fi
+if ! bash scripts/test-spec-scripts.sh; then errors=$((errors + 1)); fi
 if [ "$errors" -gt 0 ]; then echo "$errors problem(s)"; exit 1; fi
 echo "lint tests pass"
